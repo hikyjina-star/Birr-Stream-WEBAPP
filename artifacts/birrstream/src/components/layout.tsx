@@ -171,9 +171,14 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 <span className="font-semibold text-sm">Withdraw</span>
               </Link>
             </div>
+            {/* Lower section: SVG fills the wrapper exactly (100% × 100%), no cropping */}
             <div
               className="rounded-2xl overflow-hidden relative"
-              style={{ backgroundImage: `url(${quickActionsLower})`, backgroundSize: "cover", backgroundPosition: "center" }}
+              style={{
+                backgroundImage: `url(${quickActionsLower})`,
+                backgroundSize: "100% 100%",
+                backgroundRepeat: "no-repeat",
+              }}
             >
               <div className="grid grid-cols-3 gap-3 p-3">
                 {[
@@ -192,8 +197,8 @@ export function AppLayout({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      {/* Mobile Bottom Nav — island style */}
-      <nav className="md:hidden fixed bottom-4 left-4 right-4 h-18 bg-[#1A1A1A] rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.28)] flex items-center justify-between px-6 z-40" style={{ height: 68 }}>
+      {/* Mobile Bottom Nav — floating island, fully rounded at every corner */}
+      <nav className="md:hidden fixed bottom-4 left-4 right-4 h-[68px] bg-[#1A1A1A] rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.28)] flex items-center justify-between px-6 z-40">
         {MOBILE_NAV.slice(0, 2).map(({ href, icon: Icon }) => {
           const showBadge = href === "/dashboard" && unreadCount > 0;
           return (

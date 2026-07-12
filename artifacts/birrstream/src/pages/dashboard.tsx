@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from "react";
-import { useGetDashboardSummary, getGetDashboardSummaryQueryKey, useGetLoginStreak, getGetLoginStreakQueryKey, useCheckinStreak } from "@workspace/api-client-react";
+import { useGetDashboardSummary, getGetDashboardSummaryQueryKey, useGetLoginStreak, getGetLoginStreakQueryKey, useCheckinStreak, useGetUserProfile, getGetUserProfileQueryKey } from "@workspace/api-client-react";
 import { useAuth } from "@/lib/auth";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
@@ -38,6 +38,7 @@ export default function Dashboard() {
   const { toast } = useToast();
   const { data: summary, isLoading } = useGetDashboardSummary({ query: { queryKey: getGetDashboardSummaryQueryKey() } });
   const { data: streak } = useGetLoginStreak({ query: { queryKey: getGetLoginStreakQueryKey() } });
+  const { data: profileData } = useGetUserProfile({ query: { queryKey: getGetUserProfileQueryKey() } });
   const checkinMutation = useCheckinStreak();
 
   // Auto-credit daily yield when dashboard loads
@@ -134,8 +135,13 @@ export default function Dashboard() {
             <h1 className="text-2xl font-bold text-foreground">{user?.fullName?.split(" ")[0]}</h1>
           </div>
         </div>
-        <Link href="/profile" className="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm shadow-sm shadow-primary/30">
-          {user?.fullName?.[0] ?? "U"}
+        <Link
+          href="/profile"
+          className="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm shadow-sm shadow-primary/30 overflow-hidden flex-shrink-0"
+        >
+          {(profileData as any)?.profilePhoto
+            ? <img src={(profileData as any).profilePhoto} alt="Profile" className="w-full h-full object-cover" />
+            : (user?.fullName?.[0] ?? "U")}
         </Link>
       </div>
 

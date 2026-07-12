@@ -1,12 +1,17 @@
 import { useAuth } from "@/lib/auth";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-export function useProfilePhoto(initialPhoto?: string | null) {
+export function useProfilePhoto(serverPhoto?: string | null) {
   const { token } = useAuth();
-  const [photo, setPhoto] = useState<string | null>(initialPhoto ?? null);
+  const [photo, setPhoto] = useState<string | null>(serverPhoto ?? null);
   const [uploading, setUploading] = useState(false);
+
+  // Sync when the server-side profile data arrives (it loads asynchronously)
+  useEffect(() => {
+    if (serverPhoto) setPhoto(serverPhoto);
+  }, [serverPhoto]);
 
   const upload = useCallback(
     async (file: File) => {
