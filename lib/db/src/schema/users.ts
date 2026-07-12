@@ -17,6 +17,7 @@ export const usersTable = pgTable("users", {
   loginStreak: integer("login_streak").notNull().default(0),
   lastLoginAt: timestamp("last_login_at"),
   isAdmin: boolean("is_admin").notNull().default(false),
+  profilePhoto: text("profile_photo"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 

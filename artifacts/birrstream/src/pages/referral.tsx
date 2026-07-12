@@ -2,6 +2,7 @@ import { useGetReferralInfo, getGetReferralInfoQueryKey } from "@workspace/api-c
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Copy, Users, Share2 } from "lucide-react";
 import { Link } from "wouter";
+import { BSLogo } from "@/components/bs-logo";
 import pointingHand from "@/assets/decor/pointing-hand.webp";
 
 export default function Referral() {
@@ -19,6 +20,7 @@ export default function Referral() {
         <Link href="/dashboard" className="w-9 h-9 bg-card rounded-full flex items-center justify-center border border-border">
           <ArrowLeft className="w-4 h-4" />
         </Link>
+        <BSLogo />
         <h1 className="text-xl font-bold text-foreground">Referral Program</h1>
       </div>
 

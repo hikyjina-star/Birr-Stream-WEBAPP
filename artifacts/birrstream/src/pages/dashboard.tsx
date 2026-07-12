@@ -6,6 +6,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 import { ArrowDownRight, ArrowUpRight, Package, ListChecks, Users, ChevronRight, Flame, TrendingUp } from "lucide-react";
 import { UpperScreenBg } from "@/components/upper-screen-bg";
+import { BSLogo } from "@/components/bs-logo";
 import { showEarningAlert } from "@/components/earning-alert";
 import pointingHand from "@/assets/decor/pointing-hand.webp";
 import reserveFloorCard from "@/assets/decor/reserve-floor-card.png";
@@ -126,9 +127,12 @@ export default function Dashboard() {
       <UpperScreenBg />
       {/* Header */}
       <div className="flex items-center justify-between relative z-10">
-        <div className="backdrop-blur-md bg-white/40 rounded-2xl px-4 py-2 shadow-sm border border-white/50">
-          <p className="text-sm text-foreground/70 font-medium">Welcome back</p>
-          <h1 className="text-2xl font-bold text-foreground">{user?.fullName?.split(" ")[0]}</h1>
+        <div className="flex items-center gap-3">
+          <BSLogo />
+          <div className="backdrop-blur-md bg-white/40 rounded-2xl px-4 py-2 shadow-sm border border-white/50">
+            <p className="text-sm text-foreground/70 font-medium">Welcome back</p>
+            <h1 className="text-2xl font-bold text-foreground">{user?.fullName?.split(" ")[0]}</h1>
+          </div>
         </div>
         <Link href="/profile" className="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm shadow-sm shadow-primary/30">
           {user?.fullName?.[0] ?? "U"}

@@ -4,6 +4,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 import { Lock, Star, CheckCircle2, ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
+import { BSLogo } from "@/components/bs-logo";
 import vip1Bg from "@/assets/decor/vip1.svg";
 import vip2Bg from "@/assets/decor/vip2.svg";
 import vip3Bg from "@/assets/decor/vip3.svg";
@@ -75,6 +76,7 @@ export default function Packages() {
         <Link href="/dashboard" className="w-9 h-9 bg-card rounded-full flex items-center justify-center border border-border">
           <ArrowLeft className="w-4 h-4" />
         </Link>
+        <BSLogo />
         <div>
           <h1 className="text-xl font-bold text-foreground">VIP Packages</h1>
           <p className="text-xs text-muted-foreground">Balance: {fmt(summary?.mainBalance ?? 0)} ETB</p>

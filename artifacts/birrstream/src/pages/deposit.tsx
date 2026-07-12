@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Upload, Clock, CheckCircle2, XCircle, X } from "lucide-react";
 import { Link } from "wouter";
+import { BSLogo } from "@/components/bs-logo";
 
 const STATUS_CONFIG = {
   pending: { icon: Clock, color: "text-[#D4B61B]", bg: "bg-[#F5E6A3]", label: "Pending" },
@@ -55,6 +56,7 @@ export default function Deposit() {
         <Link href="/dashboard" className="w-9 h-9 bg-card rounded-full flex items-center justify-center border border-border">
           <ArrowLeft className="w-4 h-4" />
         </Link>
+        <BSLogo />
         <h1 className="text-xl font-bold text-foreground">Deposit Funds</h1>
       </div>
 

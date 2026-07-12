@@ -80,12 +80,18 @@ export default function Tasks() {
       </div>
 
       {/* Tip */}
-      <div
-        className="rounded-2xl p-4 mb-5 relative z-10 bg-cover bg-center bg-[#C9BDF5]"
-        style={{ backgroundImage: `url(${dailyTipBg})` }}
-      >
-        <p className="text-[#5B44BE] text-sm font-semibold">Daily Tip</p>
-        <p className="text-[#5B44BE]/80 text-xs mt-1">Complete all tasks daily to maximize your earnings. Tasks reset at midnight.</p>
+      <div className="rounded-2xl mb-5 relative z-10 overflow-hidden bg-[#C9BDF5]">
+        {/* blurred background layer */}
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${dailyTipBg})`, filter: "blur(6px)", transform: "scale(1.08)" }}
+          aria-hidden="true"
+        />
+        {/* content sits above the blur */}
+        <div className="relative z-10 p-4">
+          <p className="text-[#5B44BE] text-sm font-semibold">Daily Tip</p>
+          <p className="text-[#5B44BE]/80 text-xs mt-1">Complete all tasks daily to maximize your earnings. Tasks reset at midnight.</p>
+        </div>
       </div>
 
       <h2 className="font-bold text-foreground mb-3 text-sm relative z-10">New habits for you</h2>

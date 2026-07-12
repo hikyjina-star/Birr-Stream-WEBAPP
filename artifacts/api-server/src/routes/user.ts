@@ -19,6 +19,7 @@ function formatUser(user: any) {
     totalWithdrawn: parseFloat(user.totalWithdrawn),
     referralCode: user.referralCode,
     isAdmin: user.isAdmin,
+    profilePhoto: user.profilePhoto ?? null,
     createdAt: user.createdAt.toISOString(),
   };
 }
@@ -39,6 +40,21 @@ router.patch("/user/profile", requireAuth, async (req, res) => {
   if (parsed.data.email) updates.email = parsed.data.email;
 
   const [updated] = await db.update(usersTable).set(updates).where(eq(usersTable.id, user.id)).returning();
+  res.json(formatUser(updated));
+});
+
+router.patch("/user/profile-photo", requireAuth, async (req, res) => {
+  const { photoBase64 } = req.body ?? {};
+  if (typeof photoBase64 !== "string" || !photoBase64.startsWith("data:image/")) {
+    res.status(400).json({ error: "Invalid image data" });
+    return;
+  }
+  const user = (req as any).user;
+  const [updated] = await db
+    .update(usersTable)
+    .set({ profilePhoto: photoBase64 })
+    .where(eq(usersTable.id, user.id))
+    .returning();
   res.json(formatUser(updated));
 });
 

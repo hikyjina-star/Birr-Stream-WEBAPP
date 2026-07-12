@@ -9,6 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { EarningAlertContainer } from "@/components/earning-alert";
 import { useDepositWatcher } from "@/hooks/use-deposit-watcher";
+import quickActionsLower from "@/assets/decor/quick-actions-lower.svg";
 
 const NAV_ITEMS = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
@@ -72,7 +73,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="min-h-[100dvh] bg-background pb-24 md:pb-0 md:pl-64">
+    <div className="min-h-[100dvh] bg-background pb-28 md:pb-0 md:pl-64">
       <EarningAlertContainer />
       {user && <DepositWatcher />}
       {/* Desktop Sidebar */}
@@ -170,24 +171,29 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 <span className="font-semibold text-sm">Withdraw</span>
               </Link>
             </div>
-            <div className="grid grid-cols-3 gap-3">
-              {[
-                { href: "/packages", icon: Package, label: "Packages", color: "bg-[#C9BDF5] text-[#5B44BE]" },
-                { href: "/referral", icon: Users, label: "Referral", color: "bg-[#A8D5B5] text-[#2B7A4B]" },
-                { href: "/transactions", icon: Receipt, label: "History", color: "bg-[#F2A89A] text-[#C0402E]" },
-              ].map(({ href, icon: Icon, label, color }) => (
-                <Link key={href} href={href} onClick={() => setIsAddMenuOpen(false)} className={`flex flex-col items-center justify-center gap-2 p-4 rounded-2xl ${color} transition-opacity hover:opacity-80`}>
-                  <Icon className="w-5 h-5" />
-                  <span className="font-semibold text-xs">{label}</span>
-                </Link>
-              ))}
+            <div
+              className="rounded-2xl overflow-hidden relative"
+              style={{ backgroundImage: `url(${quickActionsLower})`, backgroundSize: "cover", backgroundPosition: "center" }}
+            >
+              <div className="grid grid-cols-3 gap-3 p-3">
+                {[
+                  { href: "/packages", icon: Package, label: "Packages", color: "bg-[#C9BDF5] text-[#5B44BE]" },
+                  { href: "/referral", icon: Users, label: "Referral", color: "bg-[#A8D5B5] text-[#2B7A4B]" },
+                  { href: "/transactions", icon: Receipt, label: "History", color: "bg-[#F2A89A] text-[#C0402E]" },
+                ].map(({ href, icon: Icon, label, color }) => (
+                  <Link key={href} href={href} onClick={() => setIsAddMenuOpen(false)} className={`flex flex-col items-center justify-center gap-2 p-4 rounded-2xl ${color} transition-opacity hover:opacity-80`}>
+                    <Icon className="w-5 h-5" />
+                    <span className="font-semibold text-xs">{label}</span>
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* Mobile Bottom Nav */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 h-20 bg-[#1A1A1A] rounded-t-3xl shadow-[0_-8px_30px_rgba(0,0,0,0.15)] flex items-center justify-between px-6 z-40">
+      {/* Mobile Bottom Nav — island style */}
+      <nav className="md:hidden fixed bottom-4 left-4 right-4 h-18 bg-[#1A1A1A] rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.28)] flex items-center justify-between px-6 z-40" style={{ height: 68 }}>
         {MOBILE_NAV.slice(0, 2).map(({ href, icon: Icon }) => {
           const showBadge = href === "/dashboard" && unreadCount > 0;
           return (
