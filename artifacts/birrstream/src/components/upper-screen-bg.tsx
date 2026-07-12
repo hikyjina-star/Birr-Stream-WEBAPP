@@ -1,4 +1,4 @@
-import upperScreen from "@/assets/decor/upper-screen.svg";
+import upperScreen from "@/assets/decor/transaction-history-bg.svg";
 
 export function UpperScreenBg() {
   return (
