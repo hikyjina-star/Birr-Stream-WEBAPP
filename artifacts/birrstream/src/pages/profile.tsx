@@ -83,7 +83,12 @@ export default function Profile() {
     <div className="px-4 py-6 max-w-md mx-auto relative">
       <UpperScreenBg />
 
-      {/* Header row: back | logo | sign-out */}
+      {/* Centred brand mark */}
+      <div className="flex justify-center mb-3 relative z-10">
+        <BSLogo />
+      </div>
+
+      {/* Header row: back | sign-out */}
       <div className="flex items-center gap-3 mb-6 relative z-10">
         <Link
           href="/dashboard"
@@ -91,7 +96,6 @@ export default function Profile() {
         >
           <ArrowLeft className="w-4 h-4" />
         </Link>
-        <BSLogo />
         <button
           onClick={handleLogout}
           className="ml-auto flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors backdrop-blur-md bg-white/40 rounded-2xl px-3 py-2 border border-white/50 shadow-sm"

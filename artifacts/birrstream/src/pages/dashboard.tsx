@@ -126,14 +126,17 @@ export default function Dashboard() {
   return (
     <div className="px-4 py-6 space-y-5 max-w-md mx-auto relative">
       <UpperScreenBg />
-      {/* Header */}
+
+      {/* Centred brand mark — large enough to be clearly visible */}
+      <div className="flex justify-center mb-3 relative z-10">
+        <BSLogo />
+      </div>
+
+      {/* Header: welcome text + profile avatar */}
       <div className="flex items-center justify-between relative z-10">
-        <div className="flex items-center gap-3">
-          <BSLogo />
-          <div className="backdrop-blur-md bg-white/40 rounded-2xl px-4 py-2 shadow-sm border border-white/50">
-            <p className="text-sm text-foreground/70 font-medium">Welcome back</p>
-            <h1 className="text-2xl font-bold text-foreground">{user?.fullName?.split(" ")[0]}</h1>
-          </div>
+        <div className="backdrop-blur-md bg-white/40 rounded-2xl px-4 py-2 shadow-sm border border-white/50">
+          <p className="text-sm text-foreground/70 font-medium">Welcome back</p>
+          <h1 className="text-2xl font-bold text-foreground">{user?.fullName?.split(" ")[0]}</h1>
         </div>
         <Link
           href="/profile"

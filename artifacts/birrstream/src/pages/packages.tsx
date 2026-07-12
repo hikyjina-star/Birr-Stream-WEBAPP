@@ -72,11 +72,14 @@ export default function Packages() {
 
   return (
     <div className="px-4 py-6 max-w-md mx-auto">
+      {/* Centred brand mark */}
+      <div className="flex justify-center mb-3">
+        <BSLogo />
+      </div>
       <div className="flex items-center gap-3 mb-6">
         <Link href="/dashboard" className="w-9 h-9 bg-card rounded-full flex items-center justify-center border border-border">
           <ArrowLeft className="w-4 h-4" />
         </Link>
-        <BSLogo />
         <div>
           <h1 className="text-xl font-bold text-foreground">VIP Packages</h1>
           <p className="text-xs text-muted-foreground">Balance: {fmt(summary?.mainBalance ?? 0)} ETB</p>

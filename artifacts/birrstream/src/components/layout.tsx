@@ -171,22 +171,31 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 <span className="font-semibold text-sm">Withdraw</span>
               </Link>
             </div>
-            {/* Lower section: SVG fills the wrapper exactly (100% × 100%), no cropping */}
-            <div
-              className="rounded-2xl overflow-hidden relative"
-              style={{
-                backgroundImage: `url(${quickActionsLower})`,
-                backgroundSize: "100% 100%",
-                backgroundRepeat: "no-repeat",
-              }}
-            >
-              <div className="grid grid-cols-3 gap-3 p-3">
+            {/*
+              Lower section — pink-wave SVG is an actual <img> filling the container.
+              CSS background was invisible because the opaque button tiles covered it.
+              Now the SVG renders as a real image; buttons use bg-white/60 + backdrop-blur
+              so the pink shows through as a frosted tint.
+            */}
+            <div className="rounded-2xl overflow-hidden relative">
+              <img
+                src={quickActionsLower}
+                alt=""
+                aria-hidden
+                className="absolute inset-0 w-full h-full object-fill pointer-events-none select-none"
+              />
+              <div className="relative z-10 grid grid-cols-3 gap-3 p-3">
                 {[
-                  { href: "/packages", icon: Package, label: "Packages", color: "bg-[#C9BDF5] text-[#5B44BE]" },
-                  { href: "/referral", icon: Users, label: "Referral", color: "bg-[#A8D5B5] text-[#2B7A4B]" },
-                  { href: "/transactions", icon: Receipt, label: "History", color: "bg-[#F2A89A] text-[#C0402E]" },
+                  { href: "/packages", icon: Package, label: "Packages", color: "text-[#5B44BE]" },
+                  { href: "/referral", icon: Users, label: "Referral", color: "text-[#2B7A4B]" },
+                  { href: "/transactions", icon: Receipt, label: "History", color: "text-[#C0402E]" },
                 ].map(({ href, icon: Icon, label, color }) => (
-                  <Link key={href} href={href} onClick={() => setIsAddMenuOpen(false)} className={`flex flex-col items-center justify-center gap-2 p-4 rounded-2xl ${color} transition-opacity hover:opacity-80`}>
+                  <Link
+                    key={href}
+                    href={href}
+                    onClick={() => setIsAddMenuOpen(false)}
+                    className={`flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-white/60 backdrop-blur-sm ${color} transition-opacity hover:opacity-80`}
+                  >
                     <Icon className="w-5 h-5" />
                     <span className="font-semibold text-xs">{label}</span>
                   </Link>
