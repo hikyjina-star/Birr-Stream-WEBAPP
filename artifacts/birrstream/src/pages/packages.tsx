@@ -71,9 +71,9 @@ export default function Packages() {
   };
 
   return (
-    <div className="px-4 pt-2 pb-6 max-w-md mx-auto">
-      {/* Centred brand mark — minimal vertical spacing */}
-      <div className="flex justify-center mb-1">
+    <div className="px-4 pt-0 pb-6 max-w-md mx-auto">
+      {/* Centred brand mark — no gap above or below */}
+      <div className="flex justify-center mb-0">
         <BSLogo />
       </div>
       <div className="flex items-center gap-3 mb-6">

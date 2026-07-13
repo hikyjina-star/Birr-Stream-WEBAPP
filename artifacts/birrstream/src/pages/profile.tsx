@@ -80,11 +80,11 @@ export default function Profile() {
   ];
 
   return (
-    <div className="px-4 pt-2 pb-6 max-w-md mx-auto relative">
+    <div className="px-4 pt-0 pb-6 max-w-md mx-auto relative">
       <UpperScreenBg />
 
-      {/* Centred brand mark — minimal vertical spacing */}
-      <div className="flex justify-center mb-1 relative z-10">
+      {/* Centred brand mark — no gap above or below */}
+      <div className="flex justify-center mb-0 relative z-10">
         <BSLogo />
       </div>
 

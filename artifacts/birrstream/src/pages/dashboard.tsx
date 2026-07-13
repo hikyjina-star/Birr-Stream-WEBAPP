@@ -125,11 +125,11 @@ export default function Dashboard() {
   }, [streak]);
 
   return (
-    <div className="px-4 pt-2 pb-6 space-y-4 max-w-md mx-auto relative">
+    <div className="px-4 pt-0 pb-6 space-y-4 max-w-md mx-auto relative">
       <UpperScreenBg />
 
-      {/* Centred brand mark — tight vertical spacing, space-y-4 provides the gap below */}
-      <div className="flex justify-center relative z-10">
+      {/* Centred brand mark — no top gap; negative bottom margin collapses most of space-y-4 */}
+      <div className="flex justify-center -mb-3 relative z-10">
         <BSLogo />
       </div>
 

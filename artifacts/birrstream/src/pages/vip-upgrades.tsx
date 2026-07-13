@@ -58,11 +58,11 @@ export default function VipUpgrades() {
                     aria-hidden="true"
                     className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none select-none"
                   />
-                  {/* Dark gradient so glass card stands out */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-black/50 via-black/30 to-black/60" />
+                  {/* Very light vignette — keeps edges subtle without obscuring the photo */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-black/15 via-transparent to-black/15" />
 
-                  {/* Glass content card */}
-                  <div className="relative z-10 m-4 p-4 bg-white/15 backdrop-blur-md rounded-2xl border border-white/25 shadow-lg">
+                  {/* Glass card — low opacity so the background image reads clearly */}
+                  <div className="relative z-10 m-4 p-4 bg-black/20 backdrop-blur-[3px] rounded-2xl border border-white/15 shadow-md">
                     {/* Header row */}
                     <div className="flex items-start justify-between mb-4">
                       <div>

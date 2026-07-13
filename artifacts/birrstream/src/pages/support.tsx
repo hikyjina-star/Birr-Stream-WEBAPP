@@ -116,8 +116,8 @@ export default function Support() {
         <div ref={bottomRef} />
       </div>
 
-      {/* Input — pb-[84px] clears the island nav (68px height + 16px bottom-4 offset) */}
-      <div className="px-4 pt-3 pb-[84px] border-t border-border bg-background flex-shrink-0 relative z-10">
+      {/* pb-[112px] = 84px nav clearance + 28px to clear the + button that protrudes above the nav */}
+      <div className="px-4 pt-3 pb-[112px] border-t border-border bg-background flex-shrink-0 relative z-10">
         <div className="flex gap-2">
           <input
             type="text"
