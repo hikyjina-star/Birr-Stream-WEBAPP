@@ -11,7 +11,7 @@ export function BSLogo({ className = "" }: { className?: string }) {
       <span
         style={{
           fontFamily: "'Avalon', sans-serif",
-          fontSize: "13px",
+          fontSize: "26px",
           letterSpacing: "0.18em",
           lineHeight: 1,
         }}
@@ -27,7 +27,7 @@ export function BSLogo({ className = "" }: { className?: string }) {
       <span
         style={{
           fontFamily: "'Avalon', sans-serif",
-          fontSize: "13px",
+          fontSize: "26px",
           letterSpacing: "0.18em",
           lineHeight: 1,
         }}
