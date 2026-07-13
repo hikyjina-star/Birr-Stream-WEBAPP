@@ -177,13 +177,15 @@ export function AppLayout({ children }: { children: ReactNode }) {
               Now the SVG renders as a real image; buttons use bg-white/60 + backdrop-blur
               so the pink shows through as a frosted tint.
             */}
-            <div className="rounded-2xl overflow-hidden relative">
+            {/* min-height ≈ 2× the SVG's natural rendered height so the pink wave fills prominently */}
+            <div className="rounded-2xl overflow-hidden relative" style={{ minHeight: 220 }}>
               <img
                 src={quickActionsLower}
                 alt=""
                 aria-hidden
                 className="absolute inset-0 w-full h-full object-fill pointer-events-none select-none"
               />
+              {/* Buttons sit at the top; the wave fills the remaining space below them */}
               <div className="relative z-10 grid grid-cols-3 gap-3 p-3">
                 {[
                   { href: "/packages", icon: Package, label: "Packages", color: "text-[#5B44BE]" },

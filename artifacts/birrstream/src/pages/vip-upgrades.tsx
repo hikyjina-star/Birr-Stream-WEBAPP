@@ -1,17 +1,20 @@
 import { useGetVipUpgradeGoals, getGetVipUpgradeGoalsQueryKey } from "@workspace/api-client-react";
 import { ArrowLeft, Lock, CheckCircle2, Users, TrendingUp } from "lucide-react";
 import { Link } from "wouter";
+import creatorImg from "@/assets/decor/creator.png";
+import explorerImg from "@/assets/decor/explorer.png";
+import jesterImg from "@/assets/decor/jester.png";
+import outlawImg from "@/assets/decor/outlaw.png";
 
 function fmt(n: number) {
   return n.toLocaleString("en-ET", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 }
 
-const GOAL_COLORS = [
-  { bg: "bg-[#F5E6A3]", text: "text-[#8B7200]", bar: "bg-[#D4B61B]" },
-  { bg: "bg-[#C9BDF5]", text: "text-[#5B44BE]", bar: "bg-[#5B44BE]" },
-  { bg: "bg-[#F2A89A]", text: "text-[#C0402E]", bar: "bg-[#C0402E]" },
-  { bg: "bg-[#1A1A1A]", text: "text-white", bar: "bg-primary" },
-];
+/** One background image per tier, cycling if there are more than 4 goals */
+const GOAL_BG_IMAGES = [creatorImg, explorerImg, jesterImg, outlawImg];
+
+/** Progress-bar colour per tier */
+const BAR_COLORS = ["bg-[#D4B61B]", "bg-[#5B44BE]", "bg-[#C0402E]", "bg-primary"];
 
 export default function VipUpgrades() {
   const { data: goals, isLoading } = useGetVipUpgradeGoals({ query: { queryKey: getGetVipUpgradeGoalsQueryKey() } });
@@ -38,68 +41,86 @@ export default function VipUpgrades() {
       </div>
 
       <div className="space-y-4">
-        {isLoading ? Array(4).fill(0).map((_, i) => (
-          <div key={i} className="h-48 bg-card rounded-3xl animate-pulse border border-border" />
-        )) : goals?.map((goal, i) => {
-          const colors = GOAL_COLORS[i % GOAL_COLORS.length];
-          return (
-            <div key={goal.id} className={`${colors.bg} rounded-3xl p-5`}>
-              <div className="flex items-start justify-between mb-4">
-                <div>
-                  <span className={`text-xs font-bold uppercase tracking-wider ${colors.text} opacity-60`}>Milestone</span>
-                  <h3 className={`text-xl font-bold ${colors.text} mt-0.5`}>{goal.packageName}</h3>
-                </div>
-                {goal.isUnlocked
-                  ? <CheckCircle2 className={`w-7 h-7 ${colors.text}`} />
-                  : <Lock className={`w-6 h-6 ${colors.text} opacity-40`} />
-                }
-              </div>
+        {isLoading
+          ? Array(4).fill(0).map((_, i) => (
+              <div key={i} className="h-56 bg-card rounded-3xl animate-pulse border border-border" />
+            ))
+          : goals?.map((goal, i) => {
+              const bgImg = GOAL_BG_IMAGES[i % GOAL_BG_IMAGES.length];
+              const barColor = BAR_COLORS[i % BAR_COLORS.length];
 
-              {/* Requirements */}
-              <div className="space-y-3">
-                {/* Direct Referrals */}
-                <div>
-                  <div className="flex justify-between mb-1">
-                    <span className={`text-xs font-semibold ${colors.text} opacity-70`}>Direct Referrals</span>
-                    <span className={`text-xs font-bold ${colors.text}`}>
-                      {goal.currentDirectReferrals}/{goal.requiredDirectReferrals}
-                    </span>
-                  </div>
-                  <div className={`h-2 ${colors.text === "text-white" ? "bg-white/10" : "bg-black/10"} rounded-full overflow-hidden`}>
-                    <div
-                      className={`h-full ${colors.bar} rounded-full transition-all duration-500`}
-                      style={{ width: `${Math.min(100, (goal.currentDirectReferrals / goal.requiredDirectReferrals) * 100)}%` }}
-                    />
-                  </div>
-                </div>
-                {/* Downline Volume */}
-                <div>
-                  <div className="flex justify-between mb-1">
-                    <span className={`text-xs font-semibold ${colors.text} opacity-70`}>Network Volume</span>
-                    <span className={`text-xs font-bold ${colors.text}`}>
-                      {fmt(goal.currentDownlineVolume)}/{fmt(goal.requiredDownlineVolume)} ETB
-                    </span>
-                  </div>
-                  <div className={`h-2 ${colors.text === "text-white" ? "bg-white/10" : "bg-black/10"} rounded-full overflow-hidden`}>
-                    <div
-                      className={`h-full ${colors.bar} rounded-full transition-all duration-500`}
-                      style={{ width: `${Math.min(100, (goal.currentDownlineVolume / goal.requiredDownlineVolume) * 100)}%` }}
-                    />
-                  </div>
-                </div>
-              </div>
+              return (
+                <div key={goal.id} className="rounded-3xl overflow-hidden relative min-h-[220px]">
+                  {/* Full-bleed background photo */}
+                  <img
+                    src={bgImg}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none select-none"
+                  />
+                  {/* Dark gradient so glass card stands out */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-black/50 via-black/30 to-black/60" />
 
-              <div className={`mt-4 flex items-center justify-between`}>
-                <span className={`text-sm font-bold ${colors.text}`}>Overall: {goal.progressPercent}%</span>
-                {goal.isUnlocked ? (
-                  <span className={`text-xs font-bold px-3 py-1 rounded-full bg-white/20 ${colors.text}`}>Unlocked!</span>
-                ) : (
-                  <span className={`text-xs ${colors.text} opacity-60`}>{100 - goal.progressPercent}% remaining</span>
-                )}
-              </div>
-            </div>
-          );
-        })}
+                  {/* Glass content card */}
+                  <div className="relative z-10 m-4 p-4 bg-white/15 backdrop-blur-md rounded-2xl border border-white/25 shadow-lg">
+                    {/* Header row */}
+                    <div className="flex items-start justify-between mb-4">
+                      <div>
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-white/60">Milestone</span>
+                        <h3 className="text-xl font-bold text-white mt-0.5">{goal.packageName}</h3>
+                      </div>
+                      {goal.isUnlocked
+                        ? <CheckCircle2 className="w-7 h-7 text-white" />
+                        : <Lock className="w-6 h-6 text-white/50" />
+                      }
+                    </div>
+
+                    {/* Requirements */}
+                    <div className="space-y-3">
+                      {/* Direct Referrals */}
+                      <div>
+                        <div className="flex justify-between mb-1">
+                          <span className="text-xs font-semibold text-white/70">Direct Referrals</span>
+                          <span className="text-xs font-bold text-white">
+                            {goal.currentDirectReferrals}/{goal.requiredDirectReferrals}
+                          </span>
+                        </div>
+                        <div className="h-2 bg-white/20 rounded-full overflow-hidden">
+                          <div
+                            className={`h-full ${barColor} rounded-full transition-all duration-500`}
+                            style={{ width: `${Math.min(100, (goal.currentDirectReferrals / goal.requiredDirectReferrals) * 100)}%` }}
+                          />
+                        </div>
+                      </div>
+                      {/* Network Volume */}
+                      <div>
+                        <div className="flex justify-between mb-1">
+                          <span className="text-xs font-semibold text-white/70">Network Volume</span>
+                          <span className="text-xs font-bold text-white">
+                            {fmt(goal.currentDownlineVolume)}/{fmt(goal.requiredDownlineVolume)} ETB
+                          </span>
+                        </div>
+                        <div className="h-2 bg-white/20 rounded-full overflow-hidden">
+                          <div
+                            className={`h-full ${barColor} rounded-full transition-all duration-500`}
+                            style={{ width: `${Math.min(100, (goal.currentDownlineVolume / goal.requiredDownlineVolume) * 100)}%` }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Footer */}
+                    <div className="mt-4 flex items-center justify-between">
+                      <span className="text-sm font-bold text-white">Overall: {goal.progressPercent}%</span>
+                      {goal.isUnlocked
+                        ? <span className="text-xs font-bold px-3 py-1 rounded-full bg-white/25 text-white">Unlocked! 🎉</span>
+                        : <span className="text-xs text-white/60">{100 - goal.progressPercent}% remaining</span>
+                      }
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
       </div>
     </div>
   );

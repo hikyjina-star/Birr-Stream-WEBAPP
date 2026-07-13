@@ -13,6 +13,7 @@ import reserveFloorCard from "@/assets/decor/reserve-floor-card.png";
 import totalDepositedCard from "@/assets/decor/total-deposited-card.png";
 import totalWithdrawnCard from "@/assets/decor/total-withdrawn-card.png";
 import totalYieldCard from "@/assets/decor/total-yield-card.png";
+import streakImg from "@/assets/decor/173.png";
 
 function fmt(n: number) {
   return n.toLocaleString("en-ET", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -124,11 +125,11 @@ export default function Dashboard() {
   }, [streak]);
 
   return (
-    <div className="px-4 py-6 space-y-5 max-w-md mx-auto relative">
+    <div className="px-4 pt-2 pb-6 space-y-4 max-w-md mx-auto relative">
       <UpperScreenBg />
 
-      {/* Centred brand mark — large enough to be clearly visible */}
-      <div className="flex justify-center mb-3 relative z-10">
+      {/* Centred brand mark — tight vertical spacing, space-y-4 provides the gap below */}
+      <div className="flex justify-center relative z-10">
         <BSLogo />
       </div>
 
@@ -287,17 +288,23 @@ export default function Dashboard() {
           })}
         </div>
 
-        {/* Legend */}
-        <div className="flex items-center gap-4 mb-4">
-          <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+        {/* Legend + decorative image filling the right space */}
+        <div className="flex items-center gap-3 mb-4">
+          <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground whitespace-nowrap">
             <span className="w-3 h-3 rounded-full bg-primary inline-block" />Checked in
           </span>
-          <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+          <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground whitespace-nowrap">
             <span className="w-3 h-3 rounded-full border-2 border-primary inline-block" />Today
           </span>
-          <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+          <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground whitespace-nowrap">
             <span className="w-3 h-3 rounded-full bg-muted-foreground/25 inline-block" />Missed
           </span>
+          <img
+            src={streakImg}
+            alt=""
+            aria-hidden="true"
+            className="ml-auto h-14 w-auto object-contain flex-shrink-0 select-none pointer-events-none"
+          />
         </div>
 
         {!streak?.todayCheckedIn ? (

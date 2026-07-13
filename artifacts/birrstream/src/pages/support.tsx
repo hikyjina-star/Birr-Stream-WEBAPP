@@ -62,7 +62,7 @@ export default function Support() {
   };
 
   return (
-    <div className="flex flex-col h-[100dvh] max-w-md mx-auto relative">
+    <div className="flex flex-col h-[100dvh] max-w-md mx-auto relative overflow-hidden">
       <UpperScreenBg />
       {/* Header */}
       <div className="flex items-center gap-3 px-4 py-5 border-b border-border bg-background/80 backdrop-blur-sm flex-shrink-0 relative z-10">
@@ -116,8 +116,8 @@ export default function Support() {
         <div ref={bottomRef} />
       </div>
 
-      {/* Input */}
-      <div className="px-4 py-4 border-t border-border bg-background flex-shrink-0 pb-28 md:pb-4 relative z-10">
+      {/* Input — pb-[88px] clears the 68px island nav + 16px bottom margin + 4px buffer */}
+      <div className="px-4 py-4 border-t border-border bg-background flex-shrink-0 pb-[88px] md:pb-4 relative z-10">
         <div className="flex gap-2">
           <input
             type="text"

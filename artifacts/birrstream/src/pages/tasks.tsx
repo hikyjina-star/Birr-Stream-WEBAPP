@@ -79,18 +79,22 @@ export default function Tasks() {
         )}
       </div>
 
-      {/* Tip */}
-      <div className="rounded-2xl mb-5 relative z-10 overflow-hidden bg-[#C9BDF5]">
-        {/* blurred background layer */}
+      {/* Daily Tip card — SVG used as blurred background; purple overlay preserves text readability */}
+      <div className="rounded-2xl mb-5 relative z-10 overflow-hidden">
+        {/* Blurred background: scale-110 prevents blur edge bleed-through */}
         <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${dailyTipBg})`, filter: "blur(6px)", transform: "scale(1.08)" }}
+          className="absolute inset-0 scale-110 bg-cover bg-center"
+          style={{ backgroundImage: `url(${dailyTipBg})`, filter: "blur(10px)" }}
           aria-hidden="true"
         />
-        {/* content sits above the blur */}
+        {/* Semi-transparent purple overlay so white text pops cleanly */}
+        <div className="absolute inset-0 bg-[#4A35A8]/65" aria-hidden="true" />
+        {/* Text above both layers */}
         <div className="relative z-10 p-4">
-          <p className="text-[#5B44BE] text-sm font-semibold">Daily Tip</p>
-          <p className="text-[#5B44BE]/80 text-xs mt-1">Complete all tasks daily to maximize your earnings. Tasks reset at midnight.</p>
+          <p className="text-white font-bold text-sm tracking-wide">💡 Daily Tip</p>
+          <p className="text-white/90 text-xs mt-1.5 leading-relaxed">
+            Complete all tasks daily to maximise your earnings. Tasks reset at midnight.
+          </p>
         </div>
       </div>
 

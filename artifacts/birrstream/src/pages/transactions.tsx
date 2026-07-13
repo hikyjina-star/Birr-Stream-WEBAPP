@@ -22,18 +22,19 @@ function fmt(n: number) {
   return n.toLocaleString("en-ET", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
-function twoDigits(v: number): string {
-  if (v === 0) return "";
-  const s = String(Math.round(v));
-  return s.length === 1 ? s : s.slice(0, 2);
+/** Compact label for bar tops: "1.2k" for large numbers, exact for small. */
+function abbrev(v: number): string {
+  if (!v) return "";
+  if (v >= 10000) return `${Math.round(v / 1000)}k`;
+  if (v >= 1000) return `${(v / 1000).toFixed(1)}k`;
+  return String(Math.round(v));
 }
 
-/** Custom hatched bar — grey diagonal stripes for history, solid colour for the current month. */
+/** Rounded-top bar shape used by both credit and debit series. */
 function MonthBar(props: any) {
-  const { x, y, width, height, payload, fill } = props;
+  const { x, y, width, height, fill } = props;
   if (!height || height <= 0) return null;
-  const r = Math.min(5, width / 2);
-  // Rounded-top rect path
+  const r = Math.min(6, width / 2);
   const path = `M${x + r},${y} h${width - 2 * r} a${r},${r} 0 0 1 ${r},${r} v${height - r} h-${width} v-${height - r} a${r},${r} 0 0 1 ${r},-${r}z`;
   return <path d={path} fill={fill} />;
 }
@@ -213,118 +214,108 @@ export default function Transactions() {
         };
 
         return (
-          <div className="border border-border rounded-2xl p-4 mb-5 overflow-hidden" style={{ background: "#C8DCFF" }}>
-            {/* SVG pattern defs — rendered once, referenced by bars */}
-            <svg width={0} height={0} style={{ position: "absolute" }}>
-              <defs>
-                <pattern id="hatch-green" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">
-                  <rect width="3.5" height="7" fill="#3A9B60" opacity="0.55" />
-                </pattern>
-                <pattern id="hatch-red" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">
-                  <rect width="3.5" height="7" fill="#C0402E" opacity="0.45" />
-                </pattern>
-              </defs>
-            </svg>
-
+          <div className="border border-border rounded-2xl p-4 mb-5 overflow-hidden" style={{ background: "#EEF4FF" }}>
+            {/* Header */}
             <div className="flex items-center justify-between mb-3">
-              <p className="text-xs font-semibold text-[#3A5A8A] uppercase tracking-wide">Monthly Overview</p>
+              <div>
+                <p className="text-xs font-bold text-[#2A4A7A] uppercase tracking-wide">Monthly Overview</p>
+                <p className="text-[10px] text-[#4A6A9A] mt-0.5">Current month highlighted</p>
+              </div>
               <div className="flex gap-3">
-                <span className="flex items-center gap-1.5 text-xs text-[#3A5A8A]">
-                  <span className="w-2.5 h-2.5 rounded-sm bg-[#2B7A4B] inline-block" />Credited
+                <span className="flex items-center gap-1.5 text-[11px] text-[#2B7A4B] font-semibold">
+                  <span className="w-3 h-3 rounded-sm bg-[#2B7A4B] inline-block" />In
                 </span>
-                <span className="flex items-center gap-1.5 text-xs text-[#3A5A8A]">
-                  <span className="w-2.5 h-2.5 rounded-sm bg-[#C0402E] inline-block" />Debited
-                </span>
-                <span className="flex items-center gap-1.5 text-xs text-[#3A5A8A]">
-                  <span className="w-4 inline-block border-t-2 border-dashed border-[#3A5A8A]/60 align-middle" /># Txs
+                <span className="flex items-center gap-1.5 text-[11px] text-[#C0402E] font-semibold">
+                  <span className="w-3 h-3 rounded-sm bg-[#C0402E] inline-block" />Out
                 </span>
               </div>
             </div>
 
             <div ref={chartScrollRef} className="overflow-x-auto -mx-1 px-1 no-scrollbar">
-              <div style={{ width: chartW, height: 175 }}>
+              <div style={{ width: chartW, height: 210 }}>
                 <ComposedChart
                   width={chartW}
-                  height={175}
+                  height={210}
                   data={monthlyData}
-                  barCategoryGap="30%"
-                  barGap={2}
-                  margin={{ top: 22, right: 24, left: 0, bottom: 0 }}
+                  barCategoryGap="28%"
+                  barGap={3}
+                  margin={{ top: 24, right: 8, left: 0, bottom: 0 }}
                 >
-                  {/* Left Y-axis hidden — drives bar heights */}
-                  <YAxis yAxisId="amt" hide />
-                  {/* Right Y-axis: transaction count — contextual depth on the now-empty axis */}
+                  {/* Subtle horizontal grid lines for scale reference */}
+                  <CartesianGrid
+                    yAxisId="amt"
+                    strokeDasharray="3 3"
+                    stroke="#C8D8F0"
+                    horizontal={true}
+                    vertical={false}
+                  />
+
+                  {/* Left Y-axis: abbreviated ETB amounts */}
                   <YAxis
-                    yAxisId="cnt"
-                    orientation="right"
-                    tickCount={3}
-                    allowDecimals={false}
+                    yAxisId="amt"
+                    tickFormatter={abbrev}
+                    tickCount={4}
                     tick={{ fontSize: 9, fill: "#4A6A9A" }}
                     axisLine={false}
                     tickLine={false}
-                    width={22}
+                    width={28}
                   />
+
                   <XAxis
                     dataKey="month"
-                    tick={({ x, y, payload, index }: any) => {
+                    tick={({ x, y, payload }: any) => {
                       const isCurrent = payload.value === currentMonth;
                       return (
                         <text
                           x={x} y={y + 12}
                           textAnchor="middle"
-                          fontSize={10}
+                          fontSize={isCurrent ? 11 : 9}
                           fontWeight={isCurrent ? 700 : 400}
-                          fill={isCurrent ? "#1A2E4A" : "#4A6A9A"}
+                          fill={isCurrent ? "#1A2E4A" : "#6A8AB8"}
                         >
                           {payload.value}
                         </text>
                       );
                     }}
-                    axisLine={false}
+                    axisLine={{ stroke: "#C8D8F0" }}
                     tickLine={false}
                   />
+
                   <Tooltip
-                    contentStyle={{ background: "#1A1A1A", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 12, fontSize: 12 }}
-                    labelStyle={{ color: "#fff", fontWeight: 600, marginBottom: 4 }}
+                    contentStyle={{ background: "#1A1A1A", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 12, fontSize: 12 }}
+                    labelStyle={{ color: "#fff", fontWeight: 700, marginBottom: 6 }}
+                    cursor={{ fill: "rgba(74,106,154,0.08)" }}
                     formatter={(value: number, name: string) =>
-                      name === "count"
-                        ? [`${value} transactions`, "Activity"]
-                        : [`${value.toLocaleString("en-ET", { minimumFractionDigits: 2 })} ETB`, name.charAt(0).toUpperCase() + name.slice(1)]
+                      [`${value.toLocaleString("en-ET", { minimumFractionDigits: 2 })} ETB`,
+                       name === "credited" ? "Money In" : "Money Out"]
                     }
                   />
+
+                  {/* Credited bars — solid green for current, lighter for history */}
                   <Bar yAxisId="amt" dataKey="credited" shape={<CreditBar />}>
                     <LabelList
                       dataKey="credited"
                       position="top"
-                      formatter={(v: number) => twoDigits(v)}
-                      style={{ fontSize: 9, fill: "#1A3A1A", fontWeight: 700 }}
+                      formatter={abbrev}
+                      style={{ fontSize: 9, fill: "#1A5A2A", fontWeight: 700 }}
                     />
                   </Bar>
+
+                  {/* Debited bars — solid red for current, lighter for history */}
                   <Bar yAxisId="amt" dataKey="debited" shape={<DebitBar />}>
                     <LabelList
                       dataKey="debited"
                       position="top"
-                      formatter={(v: number) => twoDigits(v)}
-                      style={{ fontSize: 9, fill: "#3A0A0A", fontWeight: 700 }}
+                      formatter={abbrev}
+                      style={{ fontSize: 9, fill: "#6A0A0A", fontWeight: 700 }}
                     />
                   </Bar>
-                  <Line
-                    yAxisId="cnt"
-                    type="monotone"
-                    dataKey="count"
-                    stroke="#4A6A9A"
-                    strokeWidth={1.5}
-                    strokeDasharray="4 3"
-                    dot={{ r: 2.5, fill: "#4A6A9A", strokeWidth: 0 }}
-                    activeDot={{ r: 4, fill: "#1A2E4A" }}
-                  />
                 </ComposedChart>
               </div>
             </div>
 
-            {/* Scroll hint when there's history to see */}
             {monthlyData.length > 3 && (
-              <p className="text-[10px] text-[#4A6A9A] text-center mt-1 opacity-70">← scroll to view history</p>
+              <p className="text-[10px] text-[#4A6A9A] text-center mt-1 opacity-70">← swipe to view earlier months</p>
             )}
           </div>
         );
