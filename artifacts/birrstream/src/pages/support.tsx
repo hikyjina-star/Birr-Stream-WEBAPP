@@ -35,18 +35,6 @@ export default function Support() {
   const [input, setInput] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
 
-  // The outer AppLayout adds pb-28 (112 px) which makes the window taller than the
-  // viewport and therefore scrollable. Lock window scroll for this page so that
-  // no blank space appears below the input, then restore on leave.
-  useEffect(() => {
-    const prev = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    window.scrollTo(0, 0);
-    return () => {
-      document.documentElement.style.overflow = prev;
-    };
-  }, []);
-
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
@@ -74,7 +62,7 @@ export default function Support() {
   };
 
   return (
-    <div className="flex flex-col h-[100dvh] max-w-md mx-auto relative overflow-hidden">
+    <div className="fixed inset-0 flex flex-col bg-background z-[5]">
       <UpperScreenBg />
       {/* Header */}
       <div className="flex items-center gap-3 px-4 py-5 border-b border-border bg-background/80 backdrop-blur-sm flex-shrink-0 relative z-10">
@@ -128,8 +116,8 @@ export default function Support() {
         <div ref={bottomRef} />
       </div>
 
-      {/* Input — pb-[84px] = 68px nav height + 16px (bottom-4) = clears the island nav exactly */}
-      <div className="px-4 py-4 border-t border-border bg-background flex-shrink-0 pb-[84px] md:pb-4 relative z-10">
+      {/* Input — pb-[84px] clears the island nav (68px height + 16px bottom-4 offset) */}
+      <div className="px-4 pt-3 pb-[84px] border-t border-border bg-background flex-shrink-0 relative z-10">
         <div className="flex gap-2">
           <input
             type="text"
