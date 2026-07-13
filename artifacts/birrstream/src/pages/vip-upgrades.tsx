@@ -61,8 +61,8 @@ export default function VipUpgrades() {
                   {/* Very light vignette — keeps edges subtle without obscuring the photo */}
                   <div className="absolute inset-0 bg-gradient-to-br from-black/15 via-transparent to-black/15" />
 
-                  {/* Glass card — low opacity so the background image reads clearly */}
-                  <div className="relative z-10 m-4 p-4 bg-black/20 backdrop-blur-[3px] rounded-2xl border border-white/15 shadow-md">
+                  {/* Content sits directly on the photo, no wrapping card */}
+                  <div className="relative z-10 m-4 p-4">
                     {/* Header row */}
                     <div className="flex items-start justify-between mb-4">
                       <div>

@@ -135,9 +135,9 @@ export default function Dashboard() {
 
       {/* Header: welcome text + profile avatar */}
       <div className="flex items-center justify-between relative z-10">
-        <div className="backdrop-blur-md bg-white/40 rounded-2xl px-4 py-2 shadow-sm border border-white/50">
-          <p className="text-sm text-foreground/70 font-medium">Welcome back</p>
-          <h1 className="text-2xl font-bold text-foreground">{user?.fullName?.split(" ")[0]}</h1>
+        <div className="backdrop-blur-md bg-white/40 rounded-xl px-3 py-1.5 shadow-sm border border-white/50">
+          <p className="text-xs text-foreground/70 font-medium">Welcome back</p>
+          <h1 className="text-lg font-bold text-foreground">{user?.fullName?.split(" ")[0]}</h1>
         </div>
         <Link
           href="/profile"
