@@ -156,6 +156,18 @@ export default function Admin() {
                 <p className="text-sm text-muted-foreground truncate">{d.fullName} (@{d.username})</p>
                 <p className="text-xs text-muted-foreground">Sender: {d.senderName}</p>
                 <p className="text-xs text-muted-foreground">{new Date(d.createdAt).toLocaleString()}</p>
+                {d.receiptUrl && (
+                  <div className="mt-1">
+                    <a
+                      href={d.receiptUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs text-primary hover:underline font-semibold"
+                    >
+                      View Receipt screenshot
+                    </a>
+                  </div>
+                )}
               </div>
               <div className="flex gap-2 flex-shrink-0">
                 <button

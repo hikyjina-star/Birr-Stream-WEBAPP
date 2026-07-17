@@ -4,8 +4,39 @@ import { depositsTable } from "@workspace/db";
 import { eq, desc } from "drizzle-orm";
 import { requireAuth } from "../middlewares/auth";
 import { SubmitDepositBody } from "@workspace/api-zod";
+import { supabase, supabaseBucket } from "../lib/supabase";
+import crypto from "crypto";
+import { logger } from "../lib/logger";
 
 const router = Router();
+
+function parseBase64DataUrl(dataUrl: string) {
+  const match = dataUrl.match(/^data:([^;]+);base64,(.+)$/);
+  if (!match) {
+    return {
+      mimeType: "image/png",
+      extension: "png",
+      buffer: Buffer.from(dataUrl, "base64"),
+    };
+  }
+  const mimeType = match[1];
+  const base64Data = match[2];
+  let extension = "png";
+  if (mimeType.includes("jpeg") || mimeType.includes("jpg")) {
+    extension = "jpg";
+  } else if (mimeType.includes("gif")) {
+    extension = "gif";
+  } else if (mimeType.includes("webp")) {
+    extension = "webp";
+  } else if (mimeType.includes("svg")) {
+    extension = "svg";
+  }
+  return {
+    mimeType,
+    extension,
+    buffer: Buffer.from(base64Data, "base64"),
+  };
+}
 
 router.post("/deposits", requireAuth, async (req, res) => {
   const parsed = SubmitDepositBody.safeParse(req.body);
@@ -21,11 +52,36 @@ router.post("/deposits", requireAuth, async (req, res) => {
     return;
   }
 
+  let receiptUrl: string | null = null;
+  if (receiptBase64) {
+    try {
+      const { mimeType, extension, buffer } = parseBase64DataUrl(receiptBase64);
+      const fileName = `${Date.now()}-${crypto.randomUUID()}.${extension}`;
+
+      const { data, error } = await supabase.storage
+        .from(supabaseBucket)
+        .upload(fileName, buffer, {
+          contentType: mimeType,
+          upsert: true,
+        });
+
+      if (error) {
+        throw error;
+      }
+
+      receiptUrl = data.path;
+    } catch (err) {
+      logger.error({ err }, "Failed to upload receipt to Supabase");
+      res.status(500).json({ error: "Failed to upload receipt" });
+      return;
+    }
+  }
+
   const [deposit] = await db.insert(depositsTable).values({
     userId: user.id,
     amount: String(amount),
     senderName,
-    receiptUrl: receiptBase64 ? "receipt_uploaded" : null,
+    receiptUrl,
     status: "pending",
   }).returning();
 

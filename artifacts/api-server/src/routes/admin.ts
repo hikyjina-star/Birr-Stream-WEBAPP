@@ -10,6 +10,8 @@ import {
 import { eq, and, sql } from "drizzle-orm";
 import { requireAuth } from "../middlewares/auth";
 import { requireAdmin } from "../middlewares/admin";
+import { supabase, supabaseBucket } from "../lib/supabase";
+import { logger } from "../lib/logger";
 
 const router = Router();
 
@@ -49,19 +51,38 @@ router.get("/admin/deposits/pending", requireAuth, requireAdmin, async (_req, re
     .where(eq(depositsTable.status, "pending"))
     .orderBy(depositsTable.createdAt);
 
-  res.json(
-    rows.map(r => ({
-      id: r.deposits.id,
-      userId: r.users.id,
-      username: r.users.username,
-      fullName: r.users.fullName,
-      amount: parseFloat(r.deposits.amount),
-      senderName: r.deposits.senderName,
-      receiptUrl: r.deposits.receiptUrl,
-      status: r.deposits.status,
-      createdAt: r.deposits.createdAt.toISOString(),
-    }))
+  const mapped = await Promise.all(
+    rows.map(async r => {
+      let signedUrl: string | null = null;
+      if (r.deposits.receiptUrl) {
+        try {
+          const { data, error } = await supabase.storage
+            .from(supabaseBucket)
+            .createSignedUrl(r.deposits.receiptUrl, 3600); // 1 hour expiration
+          if (error) {
+            throw error;
+          }
+          signedUrl = data.signedUrl;
+        } catch (err) {
+          logger.error({ err, path: r.deposits.receiptUrl }, "Failed to generate signed URL for receipt");
+        }
+      }
+
+      return {
+        id: r.deposits.id,
+        userId: r.users.id,
+        username: r.users.username,
+        fullName: r.users.fullName,
+        amount: parseFloat(r.deposits.amount),
+        senderName: r.deposits.senderName,
+        receiptUrl: signedUrl,
+        status: r.deposits.status,
+        createdAt: r.deposits.createdAt.toISOString(),
+      };
+    })
   );
+
+  res.json(mapped);
 });
 
 router.post("/admin/deposits/:id/approve", requireAuth, requireAdmin, async (req, res) => {
