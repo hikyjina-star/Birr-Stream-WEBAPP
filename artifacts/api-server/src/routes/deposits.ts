@@ -13,28 +13,35 @@ const router = Router();
 function parseBase64DataUrl(dataUrl: string) {
   const match = dataUrl.match(/^data:([^;]+);base64,(.+)$/);
   if (!match) {
-    return {
-      mimeType: "image/png",
-      extension: "png",
-      buffer: Buffer.from(dataUrl, "base64"),
-    };
+    throw new Error("Invalid base64 data format. Must be a valid Data URL.");
   }
   const mimeType = match[1];
   const base64Data = match[2];
-  let extension = "png";
-  if (mimeType.includes("jpeg") || mimeType.includes("jpg")) {
-    extension = "jpg";
-  } else if (mimeType.includes("gif")) {
-    extension = "gif";
-  } else if (mimeType.includes("webp")) {
-    extension = "webp";
-  } else if (mimeType.includes("svg")) {
-    extension = "svg";
+
+  // Validate MIME type strictly
+  const allowedMimeTypes = ["image/png", "image/jpeg", "image/webp"];
+  if (!allowedMimeTypes.includes(mimeType)) {
+    throw new Error("Invalid file format. Only PNG, JPEG, and WebP images are allowed.");
   }
+
+  let extension = "png";
+  if (mimeType === "image/jpeg") {
+    extension = "jpg";
+  } else if (mimeType === "image/webp") {
+    extension = "webp";
+  }
+
+  const buffer = Buffer.from(base64Data, "base64");
+
+  // Validate size (5MB limit)
+  if (buffer.length > 5 * 1024 * 1024) {
+    throw new Error("File is too large. Maximum size allowed is 5MB.");
+  }
+
   return {
     mimeType,
     extension,
-    buffer: Buffer.from(base64Data, "base64"),
+    buffer,
   };
 }
 
@@ -70,7 +77,11 @@ router.post("/deposits", requireAuth, async (req, res) => {
       }
 
       receiptUrl = data.path;
-    } catch (err) {
+    } catch (err: any) {
+      if (err.message && (err.message.includes("format") || err.message.includes("large") || err.message.includes("base64"))) {
+        res.status(400).json({ error: err.message });
+        return;
+      }
       logger.error({ err }, "Failed to upload receipt to Supabase");
       res.status(500).json({ error: "Failed to upload receipt" });
       return;
