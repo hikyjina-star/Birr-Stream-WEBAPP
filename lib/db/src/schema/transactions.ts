@@ -1,4 +1,5 @@
-import { pgTable, serial, integer, numeric, text, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, serial, integer, numeric, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 import { usersTable } from "./users";
@@ -12,7 +13,12 @@ export const transactionsTable = pgTable("transactions", {
   status: text("status").notNull().default("completed"), // pending, completed, rejected
   relatedId: integer("related_id"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
-});
+  date: text("date"),
+}, (table) => [
+  uniqueIndex("transactions_user_id_date_yield_idx")
+    .on(table.userId, table.date)
+    .where(sql`type = 'daily_yield'`),
+]);
 
 export const depositsTable = pgTable("deposits", {
   id: serial("id").primaryKey(),
